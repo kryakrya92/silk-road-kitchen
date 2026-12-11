@@ -18,7 +18,7 @@ import { Table } from '@/types/models';
 
 export default function BookTableScreen() {
   const router = useRouter();
-  const { bookings, draft, setDraftDetails } = useBooking();
+  const { allBookings, draft, setDraftDetails } = useBooking();
 
   const [name, setName] = useState(draft.customer.name);
   const [phone, setPhone] = useState(draft.customer.phone);
@@ -32,7 +32,7 @@ export default function BookTableScreen() {
   const [validationError, setValidationError] = useState('');
 
   const runCheck = (targetDate: string, targetTime: string, targetGuests: number) => {
-    const table = findFreeTable(targetDate, targetTime, targetGuests, bookings);
+    const table = findFreeTable(targetDate, targetTime, targetGuests, allBookings);
     setChecked(true);
     setFoundTable(table);
     if (table) {
@@ -46,7 +46,7 @@ export default function BookTableScreen() {
       });
     } else {
       setAlternatives(
-        suggestAlternativeTimes(targetDate, targetTime, targetGuests, bookings)
+        suggestAlternativeTimes(targetDate, targetTime, targetGuests, allBookings)
       );
       setDraftDetails({ selectedTable: null });
     }

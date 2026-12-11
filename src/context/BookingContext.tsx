@@ -11,7 +11,7 @@ import {
   preOrderTotal,
 } from '@/types/models';
 
-const STORAGE_KEY = 'silk_road_kitchen_bookings_v1';
+const STORAGE_KEY = 'silk_road_kitchen_user_bookings_v1';
 
 export interface BookingDraft {
   customer: Customer;
@@ -23,6 +23,7 @@ export interface BookingDraft {
 
 interface BookingContextValue {
   bookings: Booking[];
+  allBookings: Booking[];
   draft: BookingDraft;
   draftItems: OrderItem[];
   isLoaded: boolean;
@@ -47,7 +48,7 @@ const DEFAULT_DRAFT: BookingDraft = {
 const BookingContext = createContext<BookingContextValue | null>(null);
 
 export function BookingProvider({ children }: { children: React.ReactNode }) {
-  const [bookings, setBookings] = useState<Booking[]>(INITIAL_SEED_BOOKINGS);
+  const [userBookings, setUserBookings] = useState<Booking[]>([]);
   const [draft, setDraft] = useState<BookingDraft>(DEFAULT_DRAFT);
   const [draftItems, setDraftItems] = useState<OrderItem[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -60,12 +61,12 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
         if (raw) {
           const parsed = JSON.parse(raw) as Booking[];
           if (Array.isArray(parsed)) {
-            setBookings(parsed);
+            setUserBookings(parsed);
           }
         }
       })
       .catch(() => {
-        // Keep default seed bookings if storage is unavailable
+        // Ignore storage read errors in memory-only environments
       })
       .finally(() => {
         if (active) setIsLoaded(true);
@@ -76,7 +77,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const persistBookings = (next: Booking[]) => {
-    setBookings(next);
+    setUserBookings(next);
     AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next)).catch(() => {
       // Ignore storage write errors in memory-only environments
     });
@@ -146,14 +147,14 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
           : undefined,
     };
 
-    persistBookings([newBooking, ...bookings]);
+    persistBookings([newBooking, ...userBookings]);
     setDraft(DEFAULT_DRAFT);
     setDraftItems([]);
     return newBooking;
   };
 
   const cancelBooking = (bookingId: string) => {
-    const updated = bookings.map((b) =>
+    const updated = userBookings.map((b) =>
       b.id === bookingId ? { ...b, status: 'cancelled' as const } : b
     );
     persistBookings(updated);
@@ -161,11 +162,13 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
 
   const draftTotal = preOrderTotal(draftItems);
   const draftItemCount = draftItems.reduce((sum, item) => sum + item.quantity, 0);
+  const allBookings = [...userBookings, ...INITIAL_SEED_BOOKINGS];
 
   return (
     <BookingContext.Provider
       value={{
-        bookings,
+        bookings: userBookings,
+        allBookings,
         draft,
         draftItems,
         isLoaded,
