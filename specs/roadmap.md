@@ -14,9 +14,9 @@ and merged on its own.
 - [x] Dish details screen (`src/app/dish/[id].tsx`) with photo, description, prep time, price in UZS, quantity stepper, and `Add to pre-order` button
 
 ## Phase 3 — Book a table
-- [ ] Mock tables (`src/data/tables.ts`) and `BookingService` (`src/services/bookingService.ts`) following the sequence diagram (`findFreeTable`, `isFree`, alternative time suggestions)
-- [ ] Book a table screen (`src/app/book-table.tsx`) with customer name, phone, date, time, guest count stepper, availability check, and alternative time picker when full
-- [ ] Persist booking draft state in `BookingContext` so the user can proceed smoothly into pre-ordering
+- [x] Mock tables (`src/data/tables.ts`) and `BookingService` (`src/services/bookingService.ts`) following the sequence diagram (`findFreeTable`, `isFree`, alternative time suggestions)
+- [x] Book a table screen (`src/app/book-table.tsx`) with customer name, phone, date, time, guest count stepper, availability check, and alternative time picker when full
+- [x] Persist booking draft state in `BookingContext` so the user can proceed smoothly into pre-ordering
 
 ## Phase 4 — Pre-order
 - [ ] Pre-order screen (`src/app/pre-order.tsx`) showing booking summary, selected `OrderItem` rows with quantity steppers, `+ Add more dishes` link to Menu, total in UZS, computed kitchen start time (`kitchenStartTime`), and 2-hour notice validation/info

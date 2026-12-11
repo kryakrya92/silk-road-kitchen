@@ -39,7 +39,7 @@ export default function HomeScreen() {
         <LargeButton
           label="Book a table"
           variant="primary"
-          onPress={() => router.push('/(tabs)/bookings')}
+          onPress={() => router.push('/book-table')}
         />
         <LargeButton
           label="View menu"
