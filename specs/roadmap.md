@@ -9,9 +9,9 @@ and merged on its own.
 - [x] Home screen matching `docs/wireframes/`: restaurant name (`Silk Road Kitchen`), photo, opening hours (`Open daily 11:00–23:00`), large `Book a table` and `View menu` buttons
 
 ## Phase 2 — Menu
-- [ ] Data models (`src/types/models.ts`) and mock data for menu items (`src/data/menu.ts`) following `MenuItem`
-- [ ] Menu screen grouped/filterable by category, showing photo, name, prep time, and price in UZS
-- [ ] Dish details screen (`src/app/dish/[id].tsx`) with photo, description, prep time, price in UZS, quantity stepper, and `Add to pre-order` button
+- [x] Data models (`src/types/models.ts`) and mock data for menu items (`src/data/menu.ts`) following `MenuItem`
+- [x] Menu screen grouped/filterable by category, showing photo, name, prep time, and price in UZS
+- [x] Dish details screen (`src/app/dish/[id].tsx`) with photo, description, prep time, price in UZS, quantity stepper, and `Add to pre-order` button
 
 ## Phase 3 — Book a table
 - [ ] Mock tables (`src/data/tables.ts`) and `BookingService` (`src/services/bookingService.ts`) following the sequence diagram (`findFreeTable`, `isFree`, alternative time suggestions)
