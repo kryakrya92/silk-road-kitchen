@@ -19,8 +19,8 @@ and merged on its own.
 - [x] Persist booking draft state in `BookingContext` so the user can proceed smoothly into pre-ordering
 
 ## Phase 4 — Pre-order
-- [ ] Pre-order screen (`src/app/pre-order.tsx`) showing booking summary, selected `OrderItem` rows with quantity steppers, `+ Add more dishes` link to Menu, total in UZS, computed kitchen start time (`kitchenStartTime`), and 2-hour notice validation/info
-- [ ] Confirm action creates `Booking` + `PreOrder`, marks status `confirmed`, generates `SRK-XXXX`, notifies kitchen summary, and opens Booking Confirmed screen (`src/app/booking-confirmed/[id].tsx`)
+- [x] Pre-order screen (`src/app/pre-order.tsx`) showing booking summary, selected `OrderItem` rows with quantity steppers, `+ Add more dishes` link to Menu, total in UZS, computed kitchen start time (`kitchenStartTime`), and 2-hour notice validation/info
+- [x] Confirm action creates `Booking` + `PreOrder`, marks status `confirmed`, generates `SRK-XXXX`, notifies kitchen summary, and opens Booking Confirmed screen (`src/app/booking-confirmed/[id].tsx`)
 
 ## Phase 5 — My Bookings
 - [ ] Persist confirmed and cancelled bookings via `AsyncStorage` in `BookingContext`
