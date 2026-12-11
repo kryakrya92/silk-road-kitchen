@@ -5,7 +5,7 @@ import { Text } from 'react-native';
 import { COLORS } from '@/theme/tokens';
 
 function TabIcon({ emoji }: { emoji: string }) {
-  return <Text style={{ fontSize: 22 }}>{emoji}</Text>;
+  return <Text style={{ fontSize: 20, lineHeight: 24 }}>{emoji}</Text>;
 }
 
 export default function TabsLayout() {
@@ -19,13 +19,14 @@ export default function TabsLayout() {
         tabBarStyle: {
           backgroundColor: COLORS.surface,
           borderTopColor: COLORS.border,
-          height: 68,
+          height: 76,
           paddingBottom: 10,
-          paddingTop: 8,
+          paddingTop: 6,
         },
         tabBarLabelStyle: {
-          fontSize: 14,
+          fontSize: 13,
           fontWeight: '700',
+          marginTop: 2,
         },
       }}
     >
