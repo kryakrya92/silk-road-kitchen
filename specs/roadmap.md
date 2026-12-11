@@ -23,8 +23,8 @@ and merged on its own.
 - [x] Confirm action creates `Booking` + `PreOrder`, marks status `confirmed`, generates `SRK-XXXX`, notifies kitchen summary, and opens Booking Confirmed screen (`src/app/booking-confirmed/[id].tsx`)
 
 ## Phase 5 — My Bookings
-- [ ] Persist confirmed and cancelled bookings via `AsyncStorage` in `BookingContext`
-- [ ] My Bookings tab screen (`src/app/(tabs)/bookings.tsx`) listing all bookings with confirmation number, date/time, table number, guest count, status badge, pre-order items, total in UZS, and `Cancel booking` action
-- [ ] Seed one realistic sample past/upcoming booking if storage is empty (optional or clear empty state with quick CTA to book) and verify end-to-end flow
+- [x] Persist confirmed and cancelled bookings via `AsyncStorage` in `BookingContext`
+- [x] My Bookings tab screen (`src/app/(tabs)/bookings.tsx`) listing all bookings with confirmation number, date/time, table number, guest count, status badge, pre-order items, total in UZS, and `Cancel booking` action
+- [x] Seed one realistic sample past/upcoming booking if storage is empty (optional or clear empty state with quick CTA to book) and verify end-to-end flow
 
 Later (not planned yet): online payment, reviews, loyalty points.
