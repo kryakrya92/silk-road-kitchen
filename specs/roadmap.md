@@ -4,9 +4,9 @@ Phases are small: each one is a slice of the app that can be built, checked
 and merged on its own.
 
 ## Phase 1 — Home screen
-- [ ] Remove the example code of the Expo template (`npm run reset-project`)
-- [ ] Shared theme tokens (`src/theme/tokens.ts`), local food/restaurant images, and 3-tab navigation (`Home`, `Menu`, `Bookings`)
-- [ ] Home screen matching `docs/wireframes/`: restaurant name (`Silk Road Kitchen`), photo, opening hours (`Open daily 11:00–23:00`), large `Book a table` and `View menu` buttons
+- [x] Remove the example code of the Expo template (`npm run reset-project`)
+- [x] Shared theme tokens (`src/theme/tokens.ts`), local food/restaurant images, and 3-tab navigation (`Home`, `Menu`, `Bookings`)
+- [x] Home screen matching `docs/wireframes/`: restaurant name (`Silk Road Kitchen`), photo, opening hours (`Open daily 11:00–23:00`), large `Book a table` and `View menu` buttons
 
 ## Phase 2 — Menu
 - [ ] Data models (`src/types/models.ts`) and mock data for menu items (`src/data/menu.ts`) following `MenuItem`
